@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>arashi admin</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+    .admin-container { width: min(450px, 90%); }
+    .file-input-label {
+      display: block;
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(139, 0, 0, 0.30);
+      background: rgba(3, 0, 1, 0.85);
+      color: var(--muted);
+      font-size: 14px;
+      cursor: pointer;
+      text-align: center;
+      transition: .18s ease;
+      text-transform: lowercase;
+    }
+    .file-input-label:hover {
+      border-color: rgba(204, 0, 0, 0.80);
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="admin-container">
+    <div class="card card--glass">
+      <div class="card__top">
+        <h3 class="card__title">admin panel</h3>
+        <p class="card__sub">add new product to database</p>
+      </div>
+      
+      <form class="admin-form" id="adminForm">
+        <div class="input-group">
+          <input type="text" id="pTitle" placeholder="product name" required>
+        </div>
+        <div class="input-group">
+          <input type="text" id="pPrice" placeholder="price (e.g. $85)" required>
+        </div>
+        <div class="input-group">
+          <label class="file-input-label" for="pImageFile" id="fileLabel">
+            choose image from device
+          </label>
+          <input type="file" id="pImageFile" accept="image/*" required style="display: none;">
+        </div>
+        <div class="input-group">
+          <textarea id="pDesc" placeholder="product description"></textarea>
+        </div>
+        <button type="submit" class="btn btn--primary btn--full" id="submitBtn">add product</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = 'https://inzdgctaxupwrpyxqgef.supabase.co';
+    const SUPABASE_ANON_KEY = 'sb_publishable_VfC2-K-mPHiLInNA73ISxA_H9JYWXrG';
+    
+    const _supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const form = document.getElementById('adminForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const fileInput = document.getElementById('pImageFile');
+    const fileLabel = document.getElementById('fileLabel');
+
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files.length > 0) {
+        fileLabel.innerText = fileInput.files[0].name;
+        fileLabel.style.color = 'var(--text)';
+      }
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      submitBtn.innerText = 'uploading image...';
+
+      const title = document.getElementById('pTitle').value;
+      const price = document.getElementById('pPrice').value;
+      const description = document.getElementById('pDesc').value;
+      const file = fileInput.files[0];
+
+      if (!file) {
+        alert('please select an image');
+        submitBtn.disabled = false;
+        submitBtn.innerText = 'add product';
+        return;
+      }
+
+      const fileName = Date.now() + '-' + file.name;
+      const { data: uploadData, error: uploadError } = await _supabase.storage
+        .from('products')
+        .upload(fileName, file);
+
+      if (uploadError) {
+        alert('storage error: ' + uploadError.message);
+        submitBtn.disabled = false;
+        submitBtn.innerText = 'add product';
+        return;
+      }
+
+      const { data: publicUrlData } = _supabase.storage
+        .from('products')
+        .getPublicUrl(fileName);
+
+      const imageUrl = publicUrlData.publicUrl;
+
+      submitBtn.innerText = 'saving product...';
+
+      const { error: dbError } = await _supabase
+        .from('products')
+        .insert([{ title, price, image_url: imageUrl, description }]);
+
+      if (dbError) {
+        alert('database error: ' + dbError.message);
+      } else {
+        alert('product added successfully!');
+        form.reset();
+        fileLabel.innerText = 'choose image from device';
+        fileLabel.style.color = 'var(--muted)';
+      }
+
+      submitBtn.disabled = false;
+      submitBtn.innerText = 'add product';
+    });
+  </script>
+</body>
+</html>

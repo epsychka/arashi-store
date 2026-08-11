@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>arashi store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background FX -->
+  <div class="bg">
+    <div class="bg__grid"></div>
+    <div class="bg__glow"></div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header__inner">
+      <div class="brand">
+        <span class="brand__name">arashi</span>
+      </div>
+      <nav class="nav">
+        <a href="#catalog" class="nav__link">catalog</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero__inner">
+      <div class="hero__content">
+        <div class="badge">
+          <span class="badge__dot"></span>
+          new collection 2026
+        </div>
+        
+        <h1 class="hero__title">
+          <span class="text-accent">arashi</span>
+        </h1>
+        
+        <div class="hero__actions">
+          <a href="#catalog" class="btn btn--primary">view catalog</a>
+          <button class="btn btn--ghost">learn more</button>
+        </div>
+      </div>
+
+      <!-- Feature Card (Вместо админки для публичного просмотра) -->
+      <div class="hero__panel">
+        <div class="card card--glass product-card">
+          <img src="https://via.placeholder.com/400x500" alt="Featured Item" class="product-card__img" style="border-radius: 18px 18px 0 0;">
+          <div class="product-card__body">
+            <h4 class="card__title">cyber hoodie</h4>
+            <div class="product-card__price">$85</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalog Section -->
+  <section class="section" id="catalog">
+    <div class="container">
+      <div class="section__head">
+        <h2 class="section__title">clothing catalog</h2>
+      </div>
+      
+      <div class="product-grid" id="productGrid">
+        <div class="card product-card">
+          <img src="https://via.placeholder.com/400x500" alt="Item" class="product-card__img">
+          <div class="product-card__body">
+            <h4 class="card__title">cyber hoodie</h4>
+            <div class="product-card__price">$85</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal Product -->
+  <div class="modal-overlay" id="productModal">
+    <div class="card modal-card">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <div class="gallery-container">
+        <img src="https://via.placeholder.com/400x500" alt="Product" class="modal-img" id="modalImg">
+        <div class="gallery-thumbs" id="modalThumbs"></div>
+      </div>
+      <div class="modal-content">
+        <h3 class="modal-title" id="modalTitle">product name</h3>
+        <div class="modal-price" id="modalPrice">$0</div>
+        
+        <div class="size-selector">
+          <span class="size-label">select size:</span>
+          <div class="size-options">
+            <button class="size-btn">s</button>
+            <button class="size-btn active">m</button>
+            <button class="size-btn">l</button>
+            <button class="size-btn">xl</button>
+          </div>
+        </div>
+
+        <p class="modal-desc" id="modalDesc">product description...</p>
+        <div class="action-buttons">
+          <button class="btn btn--primary btn--full">buy now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__left">
+        <div class="brand brand--sm">
+          <span class="brand__name">arashi</span>
+        </div>
+        <div class="footer__text">© 2026 arashi. all rights reserved.</div>
+      </div>
+      <div class="footer__right">
+        <a href="#" class="footer__link">telegram</a>
+      </div>
+    </div>
+  </footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="main.js"></script>
+</body>
+</html>
